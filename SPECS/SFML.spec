@@ -1,6 +1,6 @@
 Name:           SFML
 Version:        2.4.2
-Release:        5%{?dist}
+Release:        5%{?dist}.0.1
 Summary:        Simple and Fast Multimedia Library
 
 # src/SFML/Audio/stb_vorbis/stb_vorbis.{c,h} are Public Domain
@@ -32,6 +32,8 @@ Patch0:         SFML-unresolved__cpu_model-fix.patch
 Patch1:         SFML-do-not-use-Pong-trademark.patch
 # Upstream issue - https://github.com/SFML/SFML/issues/1187
 Patch2:         SFML-strict-aliasing.patch
+
+Patch9999:      SFML-fix-compilation-mesa.patch
 
 BuildRequires:  cmake
 BuildRequires:  doxygen
@@ -68,6 +70,9 @@ developing applications that use %{name}.
 %patch0 -p0
 %patch1 -p0
 %patch2 -p0
+
+%patch9999 -p1
+
 # fixup non needed executable permission on regular files
 find -type f -print0 | xargs -0 chmod -x
 # fixup %%doc files line endings
@@ -111,6 +116,9 @@ rm -rf $RPM_BUILD_ROOT%{_datadir}/%{name}/doc
 
 
 %changelog
+* Mon May 20 2019 Pablo Greco <pgreco@centosproject.org> - 2.4.2-5.0.1
+- Fix FTBFS with latest mesa
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.4.2-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
